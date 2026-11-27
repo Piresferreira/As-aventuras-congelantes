@@ -1,48 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>As Aventuras Congelantes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container-principal">
+    <!-- Cabeçalho com título, recursos e controles -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>As Aventuras Congelantes</h1>
+        <p class="subtitulo">Castelo de Gelo • Ciências</p>
+      </div>
+
+      <div class="status-barra" aria-label="Status do jogador">
+        <div class="badge" id="visor-vidas" title="Suas vidas">❤️❤️❤️</div>
+        <div class="badge badge-diamante" id="visor-diamantes" title="Diamantes azuis">💎 0</div>
+        <div class="badge" id="visor-rodada" title="Pedido atual">Pedido 1/8</div>
+        <button type="button" class="btn-secundario" id="btn-abrir-loja" aria-label="Abrir lojinha de skins">
+          🛍️ Lojinha
+        </button>
+        <button type="button" class="btn-icone" id="btn-tema" aria-label="Alternar tema claro e escuro" title="Mudar tema">
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <!-- Tela Inicial: Escolha do personagem -->
+    <section id="tela-inicio" class="cartao tela ativa">
+      <div class="cenario-castelo" aria-hidden="true">
+        <div class="torre-gelo">🏰</div>
+        <div class="personagens-intro">
+          <span>❄️👾 Monstro de Gelo</span>
+          <span>🔒🐶 Cachorro Mágico</span>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
+      </div>
 
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
+      <h2>Resgate seu Cachorro Mágico!</h2>
+      <p class="texto-explicacao">
+        O gigante Monstro de Gelo prendeu seu cachorro mágico no alto do castelo! 
+        Prepare <strong>8 sorvetes gigantes</strong> usando seus conhecimentos sobre os 
+        <strong>estados físicos da água e temperaturas</strong> para acalmá-lo.
+      </p>
+
+      <div class="selecao-personagem">
+        <p class="rotulo-secao">Escolha quem vai jogar:</p>
+        <div class="botoes-genero">
+          <button type="button" class="btn-genero selecionado" id="btn-genero-menina" data-genero="menina">
+            <span class="avatar-grande">👧❄️</span>
+            <span>Exploradora</span>
+          </button>
+          <button type="button" class="btn-genero" id="btn-genero-menino" data-genero="menino">
+            <span class="avatar-grande">👦❄️</span>
+            <span>Explorador</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primario btn-largo" id="btn-comecar">
+        Entrar no Castelo de Gelo
+      </button>
+    </section>
+
+    <!-- Tela do Jogo: Preparo dos Sorvetes -->
+    <section id="tela-jogo" class="cartao tela" hidden>
+      <div class="palco-castelo">
+        <div class="ator">
+          <div class="avatar-palco" id="avatar-jogador">👧❄️</div>
+          <span class="nome-ator" id="nome-skin-atual">Traje Básico</span>
         </div>
 
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
+        <div class="sorvete-centro">
+          <div class="emoji-sorvete" id="visual-sorvete">🍨</div>
+          <span class="etiqueta-pedido" id="etiqueta-pedido">Sorvete #1</span>
         </div>
-      </main>
 
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
+        <div class="ator">
+          <div class="avatar-palco">👾🧊</div>
+          <span class="nome-ator">Monstro de Gelo</span>
+        </div>
+      </div>
 
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+      <div class="caixa-pergunta">
+        <p class="fala-monstro" id="fala-monstro">"Quero um sorvete bem gelado!"</p>
+        <h2 class="texto-pergunta" id="texto-pergunta">Carregando desafio...</h2>
+      </div>
+
+      <div class="grade-opcoes" id="grade-opcoes" role="group" aria-label="Opções de resposta">
+        <!-- Botões de resposta inseridos pelo JavaScript -->
+      </div>
+
+      <div class="caixa-feedback" id="caixa-feedback" hidden>
+        <p id="texto-feedback"></p>
+        <button type="button" class="btn-primario" id="btn-proxima">
+          Continuar
+        </button>
+      </div>
+    </section>
+
+    <!-- Tela Final: Vitória ou Derrota -->
+    <section id="tela-fim" class="cartao tela" hidden>
+      <div class="cenario-final" id="cenario-final">
+        🎉🐶🤝👾🎉
+      </div>
+      <h2 id="titulo-fim">Você conseguiu!</h2>
+      <p class="texto-explicacao" id="mensagem-fim"></p>
+
+      <div class="resumo-final">
+        <div class="item-resumo">
+          <span>Pontuação</span>
+          <strong id="final-pontos">0 / 800</strong>
+        </div>
+        <div class="item-resumo">
+          <span>Diamantes</span>
+          <strong id="final-diamantes">💎 0</strong>
+        </div>
+        <div class="item-resumo">
+          <span>Skins Liberadas</span>
+          <strong id="final-skins">1 / 4</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primario btn-largo" id="btn-jogar-novamente">
+        Jogar Novamente
+      </button>
+    </section>
+
+    <!-- Modal da Lojinha de Skins -->
+    <div class="fundo-modal" id="modal-loja" hidden>
+      <div class="cartao-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-loja">
+        <div class="topo-modal">
+          <h2 id="titulo-loja">🛍️ Lojinha de Skins</h2>
+          <button type="button" class="btn-icone" id="btn-fechar-loja" aria-label="Fechar lojinha">✖</button>
+        </div>
+        <p class="texto-loja">
+          Use seus <strong>diamantes azuis</strong> ganhos nos pedidos para desbloquear trajes mágicos!
+        </p>
+        <div class="lista-skins" id="lista-skins">
+          <!-- Skins inseridas pelo JavaScript -->
+        </div>
       </div>
     </div>
+  </main>
 
-    <script src="game.js"></script>
-  </body>
+  <script src="game.js"></script>
+</body>
 </html>
